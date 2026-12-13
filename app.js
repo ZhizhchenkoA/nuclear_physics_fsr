@@ -33,4 +33,21 @@
   }
   search.addEventListener('input', filter);
   links.forEach(link => link.addEventListener('click', () => { links.forEach(x => x.classList.remove('current')); link.classList.add('current'); }));
+
+  const notes = [...document.querySelectorAll('.note-popover')];
+  notes.forEach(note => {
+    note.addEventListener('toggle', () => {
+      if (note.open) notes.forEach(other => { if (other !== note) other.open = false; });
+    });
+  });
+  document.addEventListener('pointerdown', event => {
+    notes.forEach(note => { if (note.open && !note.contains(event.target)) note.open = false; });
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    const openNote = notes.find(note => note.open);
+    if (!openNote) return;
+    openNote.open = false;
+    openNote.querySelector('summary')?.focus();
+  });
 })();
